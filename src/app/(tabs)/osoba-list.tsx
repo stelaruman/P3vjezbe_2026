@@ -1,4 +1,5 @@
 import * as Haptics from 'expo-haptics';
+import { Image } from 'expo-image';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -24,6 +25,7 @@ import { AnimatedFAB } from '@/components/animatedFAB';
 import osobeJson from '@/data/osobe.json';
 import { Osoba } from '@/models/osoba';
 import { osobaFacade } from '@/services/osobaFacade';
+import { getStudentImageUri } from '@/utils/studentImage';
 
 export default function TabTwoScreen() {
   const safeAreaInsets = useSafeAreaInsets();
@@ -78,9 +80,19 @@ export default function TabTwoScreen() {
       const result = await osobaFacade.getOsobePage(page, 30, query, refresh);
       if (requestId !== requestVersion.current) return;
       setOsobe((previous) => {
-        if (page === 0) return result.data;
-        const existingIds = new Set(previous.map((osoba) => osoba.sifra));
-        return [...previous, ...result.data.filter((osoba) => !existingIds.has(osoba.sifra))];
+        const merged = page === 0
+          ? result.data
+          : (() => {
+              const existingIds = new Set(previous.map((osoba) => osoba.sifra));
+              return [
+                ...previous,
+                ...result.data.filter((osoba) => !existingIds.has(osoba.sifra)),
+              ];
+            })();
+        return merged.sort((a, b) =>
+          a.prezime.localeCompare(b.prezime, 'hr')
+          || a.ime.localeCompare(b.ime, 'hr')
+        );
       });
       setIzvor('api');
       setHasMore(!result.last);
@@ -294,14 +306,23 @@ export default function TabTwoScreen() {
                     });
                   }}
                 >
-                  <View
-                    accessible={false}
-                    style={[styles.avatar, { backgroundColor: theme.accent.muted }]}
-                  >
-                    <ThemedText accessible={false} themeColor="accent.strong" style={styles.avatarText}>
-                      {inicijali}
-                    </ThemedText>
-                  </View>
+                  {getStudentImageUri(osoba.slika) ? (
+                    <Image
+                      source={{ uri: getStudentImageUri(osoba.slika) ?? undefined }}
+                      style={styles.avatar}
+                      contentFit="cover"
+                      accessible={false}
+                    />
+                  ) : (
+                    <View
+                      accessible={false}
+                      style={[styles.avatar, { backgroundColor: theme.accent.muted }]}
+                    >
+                      <ThemedText accessible={false} themeColor="accent.strong" style={styles.avatarText}>
+                        {inicijali}
+                      </ThemedText>
+                    </View>
+                  )}
 
                   <View accessible={false} style={styles.cardInfo}>
                     <ThemedText accessible={false} style={styles.nameText} numberOfLines={2}>
