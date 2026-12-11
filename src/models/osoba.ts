@@ -3,6 +3,7 @@ export interface Osoba {
   ime: string;
   prezime: string;
   kratkiOpis?: string;
+  slika?: string | null;
 }
 
 

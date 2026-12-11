@@ -39,6 +39,14 @@
       ],
       "expo-sqlite",
       "expo-image",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Aplikacija koristi kameru za snimanje studentskih selfie fotografija.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
       "expo-status-bar",
       [
         "expo-navigation-bar",

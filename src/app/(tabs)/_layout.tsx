@@ -70,6 +70,21 @@ export default function TabLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="kolegij-list"
+        options={{
+          title: 'Kolegiji',
+          tabBarAccessibilityLabel: 'Popis kolegija',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons
+              accessible={false}
+              name="book-outline"
+              size={size}
+              color={typeof color === 'number' ? theme.text.secondary : color ?? theme.text.secondary}
+            />
+          ),
+        }}
+      />
     </Tabs>
   );
 }
