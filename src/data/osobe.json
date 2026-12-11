@@ -1,0 +1,52 @@
+[
+  {
+    "sifra": 1,
+    "ime": "Ivan",
+    "prezime": "Horvat"
+  },
+  {
+    "sifra": 2,
+    "ime": "Ana",
+    "prezime": "Kovačević"
+  },
+  {
+    "sifra": 3,
+    "ime": "Marko",
+    "prezime": "Babić"
+  },
+  {
+    "sifra": 4,
+    "ime": "Marija",
+    "prezime": "Jurić"
+  },
+  {
+    "sifra": 5,
+    "ime": "Josip",
+    "prezime": "Marić"
+  },
+  {
+    "sifra": 6,
+    "ime": "Ivana",
+    "prezime": "Novak"
+  },
+  {
+    "sifra": 7,
+    "ime": "Luka",
+    "prezime": "Kovačić"
+  },
+  {
+    "sifra": 8,
+    "ime": "Katarina",
+    "prezime": "Knežević"
+  },
+  {
+    "sifra": 9,
+    "ime": "Petar",
+    "prezime": "Vuković"
+  },
+  {
+    "sifra": 10,
+    "ime": "Martina",
+    "prezime": "Katić"
+  }
+]

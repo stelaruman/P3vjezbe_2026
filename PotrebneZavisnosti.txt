@@ -1,0 +1,23 @@
+Koristiti ću https://mockapi.io/
+
+
+# jesam li ONLINE
+npm install @react-native-community/netinfo
+
+
+# lokalno podaci
+npx expo install expo-sqlite
+npm install @faker-js/faker
+
+# ako javlja problem sqllite u pregledniku onda
+npx expo start --clear
+
+# rad s API
+npm install axios        
+
+
+npx expo install @lottiefiles/dotlottie-react @lottiefiles/dotlottie-web
+
+npx expo install @react-native-async-storage/async-storage
+
+npx expo install @expo/vector-icons
